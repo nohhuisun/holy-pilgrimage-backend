@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성지여행 - Holy Pilgrimage Korea</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+            background: #fafafa;
+            overflow-x: hidden;
+        }
+
+        /* 상단 네비게이션 */
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2em;
+        }
+
+        .nav-icon:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.1);
+        }
+
+        /* 히어로 배너 */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.95), rgba(118, 75, 162, 0.95)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23667eea" width="1200" height="400"/><circle cx="200" cy="100" r="80" fill="%23764ba2" opacity="0.3"/><circle cx="800" cy="300" r="100" fill="%23fff" opacity="0.1"/></svg>');
+            background-size: cover;
+            color: white;
+            padding: 60px 20px 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.15em;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        /* 탭 메뉴 */
+        .tab-menu {
+            background: white;
+            position: sticky;
+            top: 70px;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .tab-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            flex: 1;
+            max-width: 250px;
+            padding: 18px 20px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        /* 메인 컨텐츠 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: #7f8c8d;
+            font-size: 1.05em;
+        }
+
+        /* 카드 그리드 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .place-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .place-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 60%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-image-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 70px;
+            opacity: 0.4;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: white;
+            color: #667eea;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .card-stamp {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .card-stamp:hover {
+            transform: scale(1.1);
+        }
+
+        .card-stamp.collected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-location {
+            color: #95a5a6;
+            font-size: 0.9em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-description {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-info {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .info-tag {
+            background: #f8f9fa;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .visit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .visit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        /* 도보 순례길 특별 스타일 */
+        .route-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .route-card:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .route-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        .route-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .route-difficulty {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .difficulty-easy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .difficulty-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .difficulty-hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .route-stats {
+            display: flex;
+            gap: 25px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .route-stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+        }
+
+        .route-stat-icon {
+            font-size: 1.3em;
+            color: #667eea;
+        }
+
+        .route-stat-value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .route-waypoints {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .waypoint-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .waypoint-item:last-child {
+            border-bottom: none;
+        }
+
+        .waypoint-number {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .waypoint-name {
+            flex: 1;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .waypoint-distance {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        /* 모달 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 30px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: #e0e0e0;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        /* 도장 수집 현황 */
+        .stamp-collection {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .stamp-progress {
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            margin-top: 10px;
+            text-align: center;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .stats {
+                gap: 20px;
+            }
+
+            .stat-number {
+                font-size: 1.5em;
+            }
+
+            .tab-btn {
+                font-size: 14px;
+                padding: 15px 10px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .route-stats {
+                gap: 15px;
+            }
+        }
+
+        /* 빈 상태 */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #95a5a6;
+        }
+
+        .empty-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-text {
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <!-- 네비게이션 -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                ⛪ 성지여행
+            </div>
+            <div class="nav-icons">
+                <div class="nav-icon" onclick="showStampCollection()" title="도장 수집 현황">
+                    🎯
+                </div>
+                <div class="nav-icon" onclick="alert('개발 중입니다')" title="설정">
+                    ⚙️
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 배너 -->
+    <section class="hero">
+        <h1>⛪ 한국의 성지를 여행하세요</h1>
+        <p>신앙의 발자취를 따라 떠나는 영적 순례</p>
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number" id="holyPlaceCount">44</span>
+                <span class="stat-label">순교 성지</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="cathedralCount">67</span>
+                <span class="stat-label">아름다운 성당</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" id="routeCount">12</span>
+                <span class="stat-label">도보 순례길</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 탭 메뉴 -->
+    <div class="tab-menu">
+        <div class="tab-container">
+            <button class="tab-btn active" onclick="switchTab('holy-places')">
+                <span>✝️</span> 성지순례
+            </button>
+            <button class="tab-btn" onclick="switchTab('walking-routes')">
+                <span>🚶</span> 도보 순례길
+            </button>
+            <button class="tab-btn" onclick="switchTab('cathedrals')">
+                <span>⛪</span> 성당순례
+            </button>
+        </div>
+    </div>
+
+    <!-- 메인 컨텐츠 -->
+    <div class="container">
+        <!-- 도장 수집 현황 -->
+        <div class="stamp-collection" id="stampCollectionSection" style="display:none;">
+            <h3 style="font-size: 1.5em; margin-bottom: 15px;">🎯 나의 성지 도장 수집</h3>
+            <div class="stamp-progress">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-weight: 600;">수집 진행도</span>
+                    <span id="stampCount" style="color: #667eea; font-weight: 600;">0/123 (0%)</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+                <p class="progress-text">방문한 성지를 기록하고 도장을 모아보세요!</p>
+            </div>
+        </div>
+
+        <!-- 성지순례 섹션 -->
+        <div class="section active" id="holy-places">
+            <div class="section-header">
+                <h2 class="section-title">✝️ 순교 성지</h2>
+                <p class="section-subtitle">순교자들의 신앙을 증거하는 거룩한 땅</p>
+            </div>
+
+            <div class="card-grid">
+                <!-- 성지 카드들 -->
+                <div class="place-card" data-place="절두산">
+                    <div class="card-image-wrapper">
+                        <div class="card-image-icon">⛪</div>
+                        <div class="card-badge">순교 성지</div>
+                        <div class="card-stamp" onclick="toggleStamp(event, '절두산')">
+                            <span class="stamp-icon">📌</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">절두산 순교성지</h3>
+                        <p class="card-location">📍 서울 마포구</p>
+                        <p class="card-description">1866년 병인박해 때 수많은 천주교 신자들이 순교한 한강변의 성지. 한국 천주교 순교자 기념관과 성당이 있습니다.</p>
+                        <div class="card-info">
+                            <span class="info-tag">⏰ 09:00-17:00</span>
+                            <span class="info-tag">🎫 무료</span>
+                        </div>
+                        <div class="card-footer">
+                            <span style="color: #95a5a6; font-size: 0.9em;">☎️ 02-3142-4504</span>
+                            <a href="https://www.jeoldusan.or.kr" target="_blank" class="visit-btn">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card" data-place="서소문">
+                    <div class="card-image-wrapper">
+                        <div class="card-image-icon">✝️</div>
+                        <div class="card-badge">44위 성인</div>
+                        <div class="card-stamp" onclick="toggleStamp(event, '서소문')">
+                            <span class="stamp-icon">📌</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">서소문 순교성지</h3>
+                        <p class="card-location">📍 서울 중구</p>
+                        <p class="card-description">조선시대 사형장이었던 곳으로, 44명의 성인을 포함한 수많은 순교자들이 신앙을 증거한 역사의 현장입니다.</p>
+                        <div class="card-info">
+                            <span class="info-tag">⏰ 10:00-18:00</span>
+                            <span class="info-tag">🎫 무료</span>
+                        </div>
+                        <div class="card-footer">
+                            <span style="color: #95a5a6; font-size: 0.9em;">☎️ 02-3147-2401</span>
+                            <a href="http://www.seosomun.or.kr" target="_blank" class="visit-btn">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card" data-place="해미읍성">
+                    <div class="card-image-wrapper">
+                        <div class="card-image-icon">🏯</div>
+                        <div class="card-badge">내포 순교지</div>
+                        <div class="card-stamp" onclick="toggleStamp(event, '해미읍성')">
+                            <span class="stamp-icon">📌</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">해미읍성 순교성지</h3>
+                        <p class="card-location">📍 충남 서산시</p>
+                        <p class="card-description">병인박해 때 천주교 신자들이 투옥되고 순교한 곳. 잘 보존된 읍성에서 순교자들의 옥고를 체험할 수 있습니다.</p>
+                        <div class="card-info">
+                            <span class="info-tag">⏰ 09:00-18:00</span>
+                            <span class="info-tag">🚗 차량 추천</span>
+                        </div>
+                        <div class="card-footer">
+                            <span style="color: #95a5a6; font-size: 0.9em;">☎️ 041-688-3183</span>
+                            <a href="http://haemi.casuwon.or.kr" target="_blank" class="visit-btn">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card" data-place="솔뫼성지">
+                    <div class="card-image-wrapper">
+                        <div class="card-image-icon">🌟</div>
+                        <div class="card-badge">김대건 신부</div>
+                        <div class="card-stamp" onclick="toggleStamp(event, '솔뫼성지')">
+                            <span class="stamp-icon">📌</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">솔뫼성지</h3>
+                        <p class="card-location">📍 충남 당진시</p>
+                        <p class="card-description">한국 최초의 사제 김대건 안드레아 신부님이 태어난 곳. 아름다운 성당과 순교자 기념관이 있습니다.</p>
+                        <div class="card-info">
+                            <span class="info-tag">⏰ 연중무휴</span>
+                            <span class="info-tag">🎫 무료</span>
+                        </div>
+                        <div class="card-footer">
+                            <span style="color: #95a5a6; font-size: 0.9em;">☎️ 041-362-5021</span>
+                            <a href="http://solmoe.or.kr" target="_blank" class="visit-btn">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card" data-place="미리내">
+                    <div class="card-image-wrapper">
+                        <div class="card-image-icon">⭐</div>
+                        <div class="card-badge">사제 묘소</div>
+                        <div class="card-stamp" onclick="toggleStamp(event, '미리내')">
+                            <span class="stamp-icon">📌</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">미리내 성지</h3>
+                        <p class="card-location">📍 경기 안성시</p>
+                        <p class="card-description">김대건 신부님의 유해가 모셔진 곳. 은하수처럼 아름다운 자연경관 속의 영적 안식처입니다.</p>
+                        <div class="card-info">
+                            <span class="info-tag">⏰ 09:00-18:00</span>
+                            <span class="info-tag">🙏 피정 가능</span>
+                        </div>
+                        <div class="card-footer">
+                            <span style="color: #95a5a6; font-size: 0.9em;">☎️ 031-674-1256</span>
+                            <a href="http://www.mirinae.or.kr" target="_blank" class="visit-btn">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card" data-place="전동성당">
+                    <div class="card-image-wrapper">
+                        <div class="card-image-icon">⛪</div>
+                        <div class="card-badge">호남 최초</div>
+                        <div class="card-stamp" onclick="toggleStamp(event, '전동성당')">
+                            <span class="stamp-icon">📌</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">전동성당</h3>
+                        <p class="card-location">📍 전북 전주시</p>
+                        <p class="card-description">신해박해 순교지인 풍남문 터에 세워진 호남 최초의 순교 성지. 로마네스크 양식의 아름다운 성당입니다.</p>
+                        <div class="card-info">
+                            <span class="info-tag">⏰ 미사시간 확인</span>
+                            <span class="info-tag">📸 사진명소</span>
+                        </div>
+                        <div class="card-footer">
+                            <span style="color: #95a5a6; font-size: 0.9em;">☎️ 063-284-3222</span>
+                            <a href="http://www.jeondong.or.kr" target="_blank" class="visit-btn">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 도보 순례길 섹션 -->
+        <div class="section" id="walking-routes">
+            <div class="section-header">
+                <h2 class="section-title">🚶 도보 성지 순례길</h2>
+                <p class="section-subtitle">걸으며 기도하고, 기도하며 걷는 영적 여정</p>
+            </div>
+
+            <!-- 서울 순례길 -->
+            <div class="route-card">
+                <div class="route-header">
+                    <div>
+                        <h3 class="route-title">🌟 서울 순례길 (교황청 인증)</h3>
+                        <p style="color: #7f8c8d;">아시아 최초 국제 공식 순례지</p>
+                    </div>
+                    <div class="route-difficulty difficulty-easy">초급</div>
+                </div>
+
+                <p style="color: #666; line-height: 1.6; margin-bottom: 20px;">
+                    2018년 교황청이 승인한 아시아 최초의 국제 공식 순례지. 서울의 주요 순교 성지 24곳을 연결하는 4개 코스로 구성되어 있습니다.
+                </p>
+
+                <div class="route-stats">
+                    <div class="route-stat">
+                        <span class="route-stat-icon">📏</span>
+                        <div>
+                            <div class="route-stat-value">총 28km</div>
+                            <div style="font-size: 0.85em; color: #95a5a6;">4개 코스</div>
+                        </div>
+                    </div>
+                    <div class="route-stat">
+                        <span class="route-stat-icon">⏱️</span>
+                        <div>
+                            <div class="route-stat-value">12-16시간</div>
+                            <div style="font-size: 0.85em; color: #95a5a6;">전체 소요</div>
+                        </div>
+                    </div>
+                    <div class="route-stat">
+                        <span class="route-stat-icon">🎯</span>
+                        <div>
+                            <div class="route-stat-value">24곳</div>
+                            <div style="font-size: 0.85em; color: #95a5a6;">성지 방문</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-waypoints">
+                    <h4 style="margin-bottom: 15px; font-weight: 600;">📍 주요 경유지</h4>
+                    <div class="waypoint-item">
+                        <div class="waypoint-number">1</div>
+                        <div class="waypoint-name">절두산 순교성지</div>
+                        <div class="waypoint-distance">출발지</div>
+                    </div>
+                    <div class="waypoint-item">
+                        <div class="waypoint-number">2</div>
+                        <div class="waypoint-name">당고개 순교성지</div>
+                        <div class="waypoint-distance">2.5km</div>
+                    </div>
+                    <div class="waypoint-item">
+                        <div class="waypoint-number">3</div>
+                        <div class="waypoint-name">서소문 순교성지</div>
+                        <div class="waypoint-distance">3.8km</div>
+                    </div>
+                    <div class="waypoint-item">
+                        <div class="waypoint-number">4</div>
+                        <div class="waypoint-name">명동대성당</div>
+                        <div class="waypoint-distance">1.2km</div>
+                    </div>
+                    <div class="waypoint-item">
+                        <div class="waypoint-number">5</div>
+                        <div class="waypoint-name">약현성당</div>
+                        <div class="waypoint-distance">0.8km</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; display: flex; gap: 10px;">
+                    <a href="https://www.seosomun.org/retrieveContents.do?mCode=21" target="_blank" class="visit-btn" style="flex: 1; justify-content: center;">
+                        코스 상세보기 →
+                    </a>
+                    <button class="visit-btn" style="border: none; cursor: pointer;" onclick="alert('도장 수집을 시작하세요!')">
+                        순례 시작 🚶
+                    </button>
+                </div>
+            </div>
+
+            <!-- 내포 순례길 -->
+            <div class="route-card">
+                <div class="route-header">
+                    <div>
+                        <h3 class="route-title">🌾 내포 순례길</h3>
+                        <p style="color: #7f8c8d;">한국 천주교 초기 역사의 중심지</p>
+                    </div>
+                    <div class="route-difficulty difficulty-hard">고급</div>
+                </div>
+
+                <p style="color: #666; line-height: 1.6; margin-bottom: 20px;">
+                    충청남도 내포 지역의 순교 성지를 따라 걷는 장거리 순례길. 솔뫼성지, 해미읍성, 갈매못, 여사울 등 한국 천주교 초기 역사를 체험할 수 있습니다.
+                </p>
+
+                <div class="route-stats">
+                    <div class="route-stat">
+                        <span class="route-stat-icon">📏</span>
+                        <div>
+                            <div class="route-stat-value">약 120km</div>
+                            <div style="font-size: 0.85em; color: #95a5a6;">장거리</div>
+                        </div>
+                    </div>
+                    <div class="route-stat">
+                        <span class="route-stat-icon">⏱️</span>
+                        <div>
+                            <div class="route-stat-value">5-7일</div>
+                            <div style="font-size: 0.85em; color: #95a5a6;">숙박 필요</div>
+                        </div>
+                    </div>
+                    <div class="route-stat">
+                        <span class="route-stat-icon">🏨</span>
+                        <div>
+                            <div class="route-stat-value">순례자 숙소</div>
+                            <div style="font-size: 0.85em; color: #95a5a6;">예약 필수</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="route-waypoints">
+                    <h4 style="margin-bottom: 15px; font-weight: 600;">📍 주요 경유지</h4>
+                    <div class="waypoint-item">
+                        <div class="waypoint-number">1</div>
+                        <div class="waypoint-name">합덕 수리성당</div>
+                        <div class="waypoint-distance">출발지</div>
+                    </div>
+                    <div class="waypoint-item">
+                        <div class="waypoint-number">2</div>
+                        <div class="waypoint-name">솔뫼성지</div>
+                        <div class="waypoint-distance">25km</div>
+                    </div>
+                    <div class="waypoint-item">
+                        <div class="waypoint-number">3</div>
+                        <div class="waypoint-name">신리 성지</div>
+                        <div class="waypoint-distance">18km</div>
+                    </div>
+                    <div class="waypoint-item">
+                        <div class="waypoint-number">4</div>
+                        <div class="waypoint-name">해미읍성</div>
+                        <div class="waypoint-distance">32km</div>
+                    </div>
+                    <div class="waypoint-item">
+                        <div class="waypoint-number">5</div>
+                        <div class="waypoint-name">여사울 성지</div>
+                        <div class="waypoint-distance">22km</div>
+                    </div>
+                    <div class="waypoint-item">
+                        <div class="waypoint-number">6</div>
+                        <div class="waypoint-name">갈매못 성지</div>
+                        <div class="waypoint-distance">23km</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <a href="http://naepo.casuwon.or.kr" target="_blank" class="visit-btn" style="width: 100%; justify-content: center;">
+                        코스 상세보기 →
+                    </a>
+                </div>
+            </div>
+
+            <!-- 남한강 순례길 -->
+            <div class="route-card">
+                <div class="route-header">
+                    <div>
+                        <h3 class="route-title">🏞️ 남한강 순례길</h3>
+                        <p style="color: #7f8c8d;">강을 따라 걷는 아름다운 순례</p>
+                    </div>
+                    <div class="route-difficulty difficulty-medium">중급</div>
+                </div>
+
+                <p style="color: #666; line-height: 1.6; margin-bottom: 20px;">
+                    남한강을 따라 이어지는 아름다운 순례길. 부엉골 성지, 양근 성지 등을 거치며 자연과 신앙을 함께 체험할 수 있습니다.
+                </p>
+
+                <div class="route-stats">
+                    <div class="route-stat">
+                        <span class="route-stat-icon">📏</span>
+                        <div>
+                            <div class="route-stat-value">약 60km</div>
+                            <div style="font-size: 0.85em; color: #95a5a6;">중거리</div>
+                        </div>
+                    </div>
+                    <div class="route-stat">
+                        <span class="route-stat-icon">⏱️</span>
+                        <div>
+                            <div class="route-stat-value">3-4일</div>
+                            <div style="font-size: 0.85em; color: #95a5a6;">여유롭게</div>
+                        </div>
+                    </div>
+                    <div class="route-stat">
+                        <span class="route-stat-icon">🌳</span>
+                        <div>
+                            <div class="route-stat-value">자연경관</div>
+                            <div style="font-size: 0.85em; color: #95a5a6;">힐링 코스</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <a href="https://www.cbck.or.kr" target="_blank" class="visit-btn" style="width: 100%; justify-content: center;">
+                        코스 상세보기 →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 성당순례 섹션 -->
+        <div class="section" id="cathedrals">
+            <div class="section-header">
+                <h2 class="section-title">⛪ 아름다운 성당</h2>
+                <p class="section-subtitle">역사와 예술이 살아있는 성스러운 공간</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="place-card" data-place="명동대성당">
+                    <div class="card-image-wrapper" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                        <div class="card-image-icon">⛪</div>
+                        <div class="card-badge">주교좌성당</div>
+                        <div class="card-stamp" onclick="toggleStamp(event, '명동대성당')">
+                            <span class="stamp-icon">📌</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">명동대성당</h3>
+                        <p class="card-location">📍 서울 중구</p>
+                        <p class="card-description">1898년 축성된 한국 천주교의 상징. 고딕 양식의 웅장한 건축미와 역사적 가치를 자랑합니다.</p>
+                        <div class="card-info">
+                            <span class="info-tag">🏛️ 사적 258호</span>
+                            <span class="info-tag">📸 야간조명</span>
+                        </div>
+                        <div class="card-footer">
+                            <span style="color: #95a5a6; font-size: 0.9em;">☎️ 02-774-1784</span>
+                            <a href="https://www.mdsd.or.kr" target="_blank" class="visit-btn">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card" data-place="약현성당">
+                    <div class="card-image-wrapper" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+                        <div class="card-image-icon">⛪</div>
+                        <div class="card-badge">서울 최초</div>
+                        <div class="card-stamp" onclick="toggleStamp(event, '약현성당')">
+                            <span class="stamp-icon">📌</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">약현성당</h3>
+                        <p class="card-location">📍 서울 중구</p>
+                        <p class="card-description">1892년 축성된 서울 최초의 본당. 붉은 벽돌의 고딕 양식이 아름다운 역사적 건축물입니다.</p>
+                        <div class="card-info">
+                            <span class="info-tag">🏛️ 1892년</span>
+                            <span class="info-tag">🧱 붉은벽돌</span>
+                        </div>
+                        <div class="card-footer">
+                            <span style="color: #95a5a6; font-size: 0.9em;">☎️ 02-777-1784</span>
+                            <a href="http://www.yakhyun.or.kr" target="_blank" class="visit-btn">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card" data-place="계산성당">
+                    <div class="card-image-wrapper" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
+                        <div class="card-image-icon">⛪</div>
+                        <div class="card-badge">영남 최초</div>
+                        <div class="card-stamp" onclick="toggleStamp(event, '계산성당')">
+                            <span class="stamp-icon">📌</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">계산성당</h3>
+                        <p class="card-location">📍 대구 중구</p>
+                        <p class="card-description">1902년 축성된 영남 지역 최초의 본당. 대구대교구의 모태이자 사적 제290호입니다.</p>
+                        <div class="card-info">
+                            <span class="info-tag">🏛️ 사적 290호</span>
+                            <span class="info-tag">🎨 고딕양식</span>
+                        </div>
+                        <div class="card-footer">
+                            <span style="color: #95a5a6; font-size: 0.9em;">☎️ 053-254-2300</span>
+                            <a href="http://www.gyesan.org" target="_blank" class="visit-btn">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card" data-place="수원화성성당">
+                    <div class="card-image-wrapper" style="background: linear-gradient(135deg, #27ae60 0%, #229954 100%);">
+                        <div class="card-image-icon">🏯</div>
+                        <div class="card-badge">한옥 성당</div>
+                        <div class="card-stamp" onclick="toggleStamp(event, '수원화성성당')">
+                            <span class="stamp-icon">📌</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">수원 화성 성당</h3>
+                        <p class="card-location">📍 경기 수원시</p>
+                        <p class="card-description">1897년 건립된 한국 전통 목조 건축 양식의 독특한 성당. 수원 화성 내부에 위치합니다.</p>
+                        <div class="card-info">
+                            <span class="info-tag">🏛️ 한옥양식</span>
+                            <span class="info-tag">🏯 화성 내</span>
+                        </div>
+                        <div class="card-footer">
+                            <span style="color: #95a5a6; font-size: 0.9em;">☎️ 031-244-5504</span>
+                            <a href="http://www.suwonjeil.or.kr" target="_blank" class="visit-btn">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card" data-place="제주성당">
+                    <div class="card-image-wrapper" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                        <div class="card-image-icon">🌊</div>
+                        <div class="card-badge">제주 최초</div>
+                        <div class="card-stamp" onclick="toggleStamp(event, '제주성당')">
+                            <span class="stamp-icon">📌</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">제주성당</h3>
+                        <p class="card-location">📍 제주 제주시</p>
+                        <p class="card-description">1899년 건립된 제주 최초의 성당. 현무암으로 지어진 독특한 외관이 특징입니다.</p>
+                        <div class="card-info">
+                            <span class="info-tag">🗿 현무암</span>
+                            <span class="info-tag">🌴 제주문화재</span>
+                        </div>
+                        <div class="card-footer">
+                            <span style="color: #95a5a6; font-size: 0.9em;">☎️ 064-752-1510</span>
+                            <a href="http://www.jejucathedral.or.kr" target="_blank" class="visit-btn">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="place-card" data-place="전주한옥마을성당">
+                    <div class="card-image-wrapper" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">
+                        <div class="card-image-icon">🏠</div>
+                        <div class="card-badge">한옥마을</div>
+                        <div class="card-stamp" onclick="toggleStamp(event, '전주한옥마을성당')">
+                            <span class="stamp-icon">📌</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">전주 한옥마을 성당</h3>
+                        <p class="card-location">📍 전북 전주시</p>
+                        <p class="card-description">전주 한옥마을의 아름다운 풍경과 어우러진 성당. 전통과 신앙이 조화를 이룹니다.</p>
+                        <div class="card-info">
+                            <span class="info-tag">📸 인생샷</span>
+                            <span class="info-tag">🎎 관광명소</span>
+                        </div>
+                        <div class="card-footer">
+                            <span style="color: #95a5a6; font-size: 0.9em;">방문 추천</span>
+                            <a href="http://www.jeondong.or.kr" target="_blank" class="visit-btn">
+                                방문하기 →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 -->
+    <div class="modal" id="stampModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeStampModal()">✕</button>
+            <div class="modal-header">
+                <h2 style="font-size: 1.8em; margin-bottom: 10px;">🎯 도장 수집</h2>
+                <p style="color: #7f8c8d;">방문한 성지에 도장을 찍어보세요!</p>
+            </div>
+            <div class="modal-body" id="stampModalBody">
+                <div style="text-align: center; padding: 40px;">
+                    <div style="font-size: 4em; margin-bottom: 20px;">📌</div>
+                    <h3 style="margin-bottom: 15px;">도장을 수집하세요</h3>
+                    <p style="color: #7f8c8d; line-height: 1.6;">
+                        성지와 성당을 방문할 때마다 도장을 찍어<br>
+                        나만의 순례 여정을 기록하세요!
+                    </p>
+                    <div style="margin-top: 30px;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="modalProgressFill" style="width: 0%"></div>
+                        </div>
+                        <p class="progress-text" id="modalStampCount">0/123 수집</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 로컬 스토리지에서 도장 데이터 로드
+        let collectedStamps = JSON.parse(localStorage.getItem('holyStamps') || '[]');
+
+        // 페이지 로드 시 도장 상태 복원
+        window.addEventListener('DOMContentLoaded', function() {
+            collectedStamps.forEach(place => {
+                const card = document.querySelector(`.place-card[data-place="${place}"]`);
+                if (card) {
+                    const stamp = card.querySelector('.card-stamp');
+                    stamp.classList.add('collected');
+                    stamp.innerHTML = '<span class="stamp-icon">✅</span>';
+                }
+            });
+            updateStampProgress();
+        });
+
+        // 탭 전환
+        function switchTab(tabName) {
+            // 모든 섹션 숨기기
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // 모든 탭 버튼 비활성화
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // 선택한 섹션 표시
+            document.getElementById(tabName).classList.add('active');
+
+            // 클릭한 버튼 활성화
+            event.target.closest('.tab-btn').classList.add('active');
+        }
+
+        // 도장 찍기/취소
+        function toggleStamp(event, placeName) {
+            event.stopPropagation();
+            
+            const stampElement = event.currentTarget;
+            const isCollected = collectedStamps.includes(placeName);
+
+            if (isCollected) {
+                // 도장 취소
+                collectedStamps = collectedStamps.filter(p => p !== placeName);
+                stampElement.classList.remove('collected');
+                stampElement.innerHTML = '<span class="stamp-icon">📌</span>';
+            } else {
+                // 도장 수집
+                collectedStamps.push(placeName);
+                stampElement.classList.add('collected');
+                stampElement.innerHTML = '<span class="stamp-icon">✅</span>';
+                
+                // 축하 애니메이션
+                showCelebration(placeName);
+            }
+
+            // 로컬 스토리지에 저장
+            localStorage.setItem('holyStamps', JSON.stringify(collectedStamps));
+            updateStampProgress();
+        }
+
+        // 축하 메시지
+        function showCelebration(placeName) {
+            const message = document.createElement('div');
+            message.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 30px 50px;
+                border-radius: 20px;
+                font-size: 1.3em;
+                font-weight: 600;
+                z-index: 3000;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+                animation: slideUp 0.5s ease-out;
+            `;
+            message.innerHTML = `🎉 ${placeName} 도장 획득!`;
+            document.body.appendChild(message);
+
+            setTimeout(() => {
+                message.style.animation = 'fadeOut 0.5s ease-out';
+                setTimeout(() => message.remove(), 500);
+            }, 2000);
+        }
+
+        // 진행도 업데이트
+        function updateStampProgress() {
+            const totalPlaces = 123; // 전체 성지+성당 수
+            const collected = collectedStamps.length;
+            const percentage = Math.round((collected / totalPlaces) * 100);
+
+            // 진행바 업데이트
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('stampCount').textContent = `${collected}/${totalPlaces} (${percentage}%)`;
+            
+            // 모달 진행바 업데이트
+            document.getElementById('modalProgressFill').style.width = percentage + '%';
+            document.getElementById('modalStampCount').textContent = `${collected}/${totalPlaces} 수집`;
+        }
+
+        // 도장 수집 현황 보기
+        function showStampCollection() {
+            const section = document.getElementById('stampCollectionSection');
+            if (section.style.display === 'none') {
+                section.style.display = 'block';
+                section.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                section.style.display = 'none';
+            }
+        }
+
+        // 모달 닫기
+        function closeStampModal() {
+            document.getElementById('stampModal').classList.remove('active');
+        }
+
+        // 모달 외부 클릭 시 닫기
+        document.getElementById('stampModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeStampModal();
+            }
+        });
+
+        // 애니메이션 CSS 추가
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                to { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
